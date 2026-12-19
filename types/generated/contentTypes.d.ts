@@ -1105,6 +1105,38 @@ export interface ApiNatureRunNatureRun extends Schema.CollectionType {
   };
 }
 
+export interface ApiNatureRunCouponCodeNatureRunCouponCode
+  extends Schema.CollectionType {
+  collectionName: 'nature_run_coupon_codes';
+  info: {
+    singularName: 'nature-run-coupon-code';
+    pluralName: 'nature-run-coupon-codes';
+    displayName: 'Nature Run Coupon Code';
+    description: 'Makes a nature run registration free. Can only be used once.';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    code: Attribute.String & Attribute.Required & Attribute.Unique;
+    isUsed: Attribute.Boolean & Attribute.Required & Attribute.DefaultTo<false>;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::nature-run-coupon-code.nature-run-coupon-code',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::nature-run-coupon-code.nature-run-coupon-code',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiNatureRunDistanceNatureRunDistance
   extends Schema.CollectionType {
   collectionName: 'nature_run_distances';
@@ -1183,6 +1215,7 @@ export interface ApiNatureRunRegistrationNatureRunRegistration
     clubName: Attribute.String;
     bibNumber: Attribute.String;
     mollieId: Attribute.String;
+    couponCode: Attribute.String;
     distance: Attribute.Relation<
       'api::nature-run-registration.nature-run-registration',
       'oneToOne',
@@ -1808,6 +1841,7 @@ declare module '@strapi/types' {
       'api::g-team-page.g-team-page': ApiGTeamPageGTeamPage;
       'api::multimedia-link.multimedia-link': ApiMultimediaLinkMultimediaLink;
       'api::nature-run.nature-run': ApiNatureRunNatureRun;
+      'api::nature-run-coupon-code.nature-run-coupon-code': ApiNatureRunCouponCodeNatureRunCouponCode;
       'api::nature-run-distance.nature-run-distance': ApiNatureRunDistanceNatureRunDistance;
       'api::nature-run-registration.nature-run-registration': ApiNatureRunRegistrationNatureRunRegistration;
       'api::no-nature-run-message.no-nature-run-message': ApiNoNatureRunMessageNoNatureRunMessage;

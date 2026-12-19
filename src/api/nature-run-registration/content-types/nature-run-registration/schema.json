@@ -109,6 +109,9 @@
     "mollieId": {
       "type": "string"
     },
+    "couponCode": {
+      "type": "string"
+    },
     "distance": {
       "type": "relation",
       "relation": "oneToOne",

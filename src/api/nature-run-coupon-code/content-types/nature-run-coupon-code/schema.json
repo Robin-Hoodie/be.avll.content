@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "nature_run_coupon_codes",
+  "info": {
+    "singularName": "nature-run-coupon-code",
+    "pluralName": "nature-run-coupon-codes",
+    "displayName": "Nature Run Coupon Code",
+    "description": "Makes a nature run registration free. Can only be used once."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "isUsed": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}
